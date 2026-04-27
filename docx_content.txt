@@ -1,0 +1,331 @@
+Human Activity Recognition using LSTM
+
+A COURSE END PROJECT REPORT 
+ON 
+NETWORK AND INFORMATION SECURITY
+ (COURSE CODE – A8707)
+Submitted in the Partial Fulfilment of the Requirements for the Award of the Degree of
+BACHELOR OF TECHNOLOGY
+IN
+INFORMATION TECHNOLOGY
+
+Submitted By 
+
+Under the Esteemed Guidance of
+Dr. B. K. Madhavi
+ Associate Professor
+
+
+VARDHAMAN COLLEGE OF ENGINEERING
+(AUTONOMOUS)
+Affiliated to JNTUH, approved by AICTE, accredited by NAAC with A++Grade, ISO 9001:2015 Certified, Kacharam, Shamshabad, Hyderabad –501218, Telangana, India
+
+
+MARCH, 2026
+
+VARDHAMAN COLLEGE OF ENGINEERING (AUTONOMOUS)
+Affiliated to JNTUH, approved by AICTE, accredited by NAAC with A++Grade, ISO 9001:2015 Certified, Kacharam, Shamshabad, Hyderabad–501218, Telangana, India
+
+
+DEPARTMENT OF INFORMATION TECHNOLOGY
+
+CERTIFICATE
+
+This is to certify that the Course End Project titled “Human Activity Recognition using LSTM” is carried out by G.Kiranmayee (23881A1219),K.Manoj Kumar (23881A1223),K.Abhinaya (23881A1225) towards A8707–Deep Learning course in partial fulfillment of the requirements for the award of the degree of Bachelor of Technology in Information Technology during the Academic Year 2025–2026.
+
+
+
+
+
+Signature of the Faculty	Signature of the HOD
+
+ACKNOWLEDGEMENT
+
+The satisfaction that accompanies the successful completion of the task would be incomplete without the mention of the people who made it possible, whose constant guidance and encouragement crown all the efforts with success.
+We avail this opportunity to express our deep sense of gratitude and heartfelt thanks to Dr. Teegala Vijender Reddy, Chairman, Sri Teegala Upender Reddy, Secretary, Mr. M. Rajasekhar Reddy, Vice Chairman, and Mr. E. Prabhakar Reddy, Treasurer of VCE for providing a congenial atmosphere to complete this project successfully.
+We show gratitude to our honorable Principal Dr. J.V.R. Ravindra, for providing all facilities and support.
+We are particularly thankful to Dr. Sreenivasulu Gogula, the Head of the Department, Department of Information Technology, for his guidance, intense support, and encouragement, which helped us to mould our project into a successful one.
+We wish to express our deep sense of gratitude to Dr.B.K.Madhavi, Associate Professor and Course Instructor, Department of Information Technology, Vardhaman College of Engineering, for her able guidance and useful suggestions, which helped us in completing the project in time.
+We also thank all the staff members of the Information Technology department for their valuable support and generous advice. Finally, thanks to all our friends and family members for their continuous support and enthusiastic help.
+
+
+
+Kiranmayee
+
+Manoj Kumar
+
+K.Abhinaya
+DECLARATION
+
+We hereby declare that the project titled “Human Activity Recognition using LSTM”, submitted to Vardhaman College of Engineering (Autonomous), affiliated with Jawaharlal Nehru Technological University Hyderabad (JNTUH), in partial fulfillment for the award of the degree of Bachelor of Technology in Information Technology, is the result of original work carried out by us. We further certify that this project report, either in full or in part, has not been previously submitted to any university or institute for the award of any degree or diploma.
+
+
+G.Kiranmayee
+
+                                                                    K.Manoj Kumar
+
+K.Abhinaya
+
+
+Abstract
+
+
+Human Activity Recognition (HAR) is an important area of research in the field of Machine Learning and Deep Learning, with applications in healthcare, fitness tracking, smart homes, and human-computer interaction. This project focuses on developing an efficient model for recognizing human activities using smartphone sensor data and the Long Short-Term Memory (LSTM) algorithm. The dataset used in this study is the UCI Human Activity Recognition Dataset, which contains time-series data collected from accelerometer and gyroscope sensors embedded in smartphones. The data represents six different activities, namely walking, walking upstairs, walking downstairs, sitting, standing, and laying. Each activity is recorded as a sequence of sensor readings over a fixed time interval, making it suitable for sequence modeling techniques. The proposed model utilizes LSTM networks to capture temporal dependencies and sequential patterns present in the sensor signals. Unlike traditional machine learning methods, LSTM is capable of retaining long-term dependencies through its memory cells, allowing it to effectively learn motion patterns associated with different activities. The raw sensor signals are preprocessed and reshaped into a three-dimensional format before being fed into the model. The model is trained using labeled data and optimized using categorical cross-entropy loss and the Adam optimizer. The performance of the model is evaluated using accuracy and confusion matrix metrics. Experimental results demonstrate that the LSTM-based model achieves high classification accuracy, making it suitable for real-time activity recognition applications. In conclusion, this project highlights the effectiveness of deep learning techniques, particularly LSTM networks, in accurately classifying human activities from time-series sensor data, thereby contributing to advancements in intelligent and context-aware systems.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Table of Contents
+Chapter 1: Introduction
+Background	1
+Problem Statement	4
+Objectives	6
+Chapter 2: Literature Review
+Introduction…………………………………………………………………………………	18
+Table …………………………………………………………………………………………20
+Chapter 3: Methodology
+Introduction	24
+Proposed Architecture	25
+Data Collection	26
+Evaluation Metrics	46
+Summary	52
+Chapter 4: Results and Discussion
+Introduction	53
+Experimental Setup	54
+Summary	64
+Chapter 5: Conclusion and Future Work
+Introduction	65
+Summary	69
+References	70
+
+List of Tables
+
+
+
+
+List of Figures
+
+
+
+
+Abbreviations
+
+
+Chapter 1 Introduction
+
+Background
+Human Activity Recognition has evolved significantly over the past decade due to advancements in sensor technology and computational methods. Early HAR systems relied on video-based monitoring and handcrafted features, which were computationally expensive and limited in real-world applications.
+With the introduction of smartphones and wearable devices, sensor-based HAR has become more practical and scalable. Accelerometers and gyroscopes embedded in these devices provide continuous streams of motion data, enabling activity recognition without the need for external cameras.
+Traditional approaches used classification algorithms such as decision trees, support vector machines, and k-nearest neighbors. These methods required extensive feature engineering, where domain knowledge was needed to extract meaningful information from raw sensor signals.
+The emergence of deep learning has transformed HAR by enabling automatic feature extraction from raw data. In particular, Long Short-Term Memory (LSTM) networks have proven to be highly effective for time-series analysis. LSTM models address the limitations of standard recurrent neural networks by introducing memory cells and gating mechanisms that allow them to retain and utilize long-term dependencies.
+This capability makes LSTM particularly suitable for HAR tasks, where the sequence and timing of movements are critical for distinguishing between activities. As a result, LSTM-based models have achieved higher accuracy and robustness compared to traditional methods.
+1.2 Problem Statement
+The goal of this project is to develop a robust and efficient model capable of accurately recognizing human activities from time-series sensor data. Given a dataset of motion signals collected from smartphone sensors, the task is to classify each sequence into one of the predefined activity categories.
+Traditional machine learning models often struggle to capture temporal dependencies and complex patterns in sequential data, leading to lower classification accuracy. Therefore, there is a need for a model that can effectively learn from time-series data and improve prediction performance.
+In this project, the problem is addressed using the Long Short-Term Memory (LSTM) algorithm, which is designed to process sequential data and capture temporal relationships. The model is trained to classify activities such as walking, sitting, standing, and laying with high accuracy using the UCI Human Activity Recognition Dataset.
+
+1.3 Objectives
+The main objectives of this project are:
+To study and understand the concept of Human Activity Recognition using sensor data
+To preprocess and analyze time-series data obtained from smartphone sensors
+To implement a deep learning model using Long Short-Term Memory (LSTM)
+To train the model for accurate classification of human activities
+To evaluate the performance of the model using metrics such as accuracy and confusion matrix
+To compare the effectiveness of deep learning techniques with traditional machine learning approaches
+To develop a system capable of recognizing activities in real-time applications
+
+Chapter 2 Literature Review
+2.1 Introduciton
+Human Activity Recognition (HAR) has attracted significant attention in recent years due to its wide range of applications in healthcare, smart environments, and wearable computing. Researchers have explored various techniques from the fields of Machine Learning and Deep Learning to improve the accuracy and efficiency of activity classification systems.
+Early research in HAR primarily relied on traditional machine learning algorithms such as decision trees, k-nearest neighbors, and support vector machines. These methods used handcrafted features extracted from sensor data, including statistical measures and frequency-domain characteristics. While these approaches achieved moderate success, their performance was highly dependent on feature engineering and domain expertise, limiting their scalability and adaptability to complex datasets.
+With the rapid advancement of deep learning techniques, researchers began to explore neural network-based models for HAR. Convolutional Neural Networks (CNNs) were initially applied to extract spatial features from sensor data, demonstrating improved performance compared to traditional methods. However, CNNs are not specifically designed to capture temporal dependencies in sequential data.
+To address this limitation, Recurrent Neural Networks (RNNs) were introduced, which are capable of processing sequential information. However, standard RNNs suffer from the problem of vanishing gradients, making it difficult to learn long-term dependencies in time-series data.
+The introduction of Long Short-Term Memory (LSTM) networks marked a significant breakthrough in HAR research. LSTM models incorporate memory cells and gating mechanisms that allow them to retain relevant information over long sequences while discarding irrelevant data. This makes them particularly suitable for analyzing time-series sensor signals, where the order and timing of movements are crucial.
+Several studies have demonstrated the effectiveness of LSTM-based models in improving HAR performance. These models are capable of automatically learning features from raw sensor data, eliminating the need for manual feature extraction. Furthermore, hybrid models combining CNN and LSTM architectures have also been proposed to leverage both spatial and temporal feature learning, achieving even higher accuracy.
+The availability of benchmark datasets such as the UCI Human Activity Recognition Dataset has further facilitated research in this domain by providing standardized data for training and evaluation. These datasets include labeled sensor data collected from smartphones and wearable devices, enabling researchers to compare different approaches under consistent conditions.
+In summary, the literature indicates a clear transition from traditional machine learning methods to advanced deep learning techniques for HAR. Among these, LSTM-based models have emerged as one of the most effective approaches due to their ability to capture temporal dependencies in sequential data, leading to improved accuracy and robustness in activity recognition systems.
+2.2 Summary Table
+
+
+Chapter 3 Methodology
+
+3.1 Introduction
+
+The methodology of this project focuses on developing an efficient system for Human Activity Recognition using deep learning techniques. The approach involves processing time-series sensor data collected from smartphones and applying the Long Short-Term Memory (LSTM) algorithm to classify human activities accurately.
+The system is designed to handle sequential data by capturing temporal dependencies present in motion signals. The overall process includes data collection, preprocessing, model design, training, and evaluation. The dataset used for this study is the UCI Human Activity Recognition Dataset, which provides labeled sensor data for different human activities.
+
+3.2 Proposed Architecture
+The proposed system follows a deep learning architecture based on LSTM networks, specifically designed for time-series data analysis.
+The architecture consists of the following layers:
+Input Layer:
+Receives the preprocessed sensor data in the form of sequences with dimensions (time steps × features).
+LSTM Layer:
+Extracts temporal features by learning sequential dependencies in the data. This layer processes the input data step-by-step and maintains memory of previous states.
+Dropout Layer:
+Prevents overfitting by randomly disabling a fraction of neurons during training.
+Dense Layer:
+Performs feature transformation and maps the learned representations to the output space.
+Output Layer:
+Uses the Softmax activation function to classify the input into one of the predefined activity categories.
+The architecture can be summarized as:
+Input → LSTM → Dropout → Dense → Output 
+This design enables the model to effectively learn patterns in time-series data and perform accurate activity classification.
+3.3 Data Collection
+The data used in this project is obtained from the UCI Human Activity Recognition Dataset. The dataset contains sensor signals collected from 30 participants performing six different activities.
+Data Source
+Smartphone sensors (accelerometer and gyroscope)
+Device placed on the waist
+Sampling rate: 50 Hz
+Activities Recorded
+Walking
+Walking Upstairs
+Walking Downstairs
+Sitting
+Standing
+Laying
+Data Characteristics
+Each sample represents a 2.56-second window
+Each window contains 128 time steps
+Each time step includes 9 sensor signals
+Data Preprocessing
+The following preprocessing steps are applied:
+Combining multiple sensor signals into a unified dataset
+Reshaping data into a 3D structure (samples, time steps, features)
+Encoding activity labels into categorical format
+Splitting data into training and testing sets
+This processed data is then used as input to the LSTM model.
+3.4 Evaluation Metrics
+To evaluate the performance of the model, several metrics are used:
+Accuracy
+Accuracy measures the proportion of correctly predicted activities out of the total number of predictions.
+Accuracy = Correct Predictions / Total Predictions
+
+
+
+
+
+Confusion Matrix
+A confusion matrix is used to visualize the performance of the classification model. It shows the number of correct and incorrect predictions for each activity class.
+Precision
+Precision measures the proportion of correctly predicted positive observations.
+Precision = TP / TP + FP
+ 
+Recall
+
+Recall measures the ability of the model to identify all relevant instances.
+
+Recall = TP / TP + FP
+
+F1-Score
+
+The F1-score is the harmonic mean of precision and recall.
+
+F1 = 2 x Precision x Recall / Precision + Recall
+
+
+Summary
+
+The methodology presented in this project outlines a systematic approach for Human Activity Recognition using the Long Short-Term Memory (LSTM) algorithm. The process begins with data collection from smartphone sensors, followed by preprocessing and transformation into a suitable format for deep learning. The proposed LSTM-based architecture effectively captures temporal patterns in the data, enabling accurate classification of human activities. The model’s performance is evaluated using multiple metrics, ensuring reliability and robustness in real-world applications.
+Chapter 4 Results and Discussion
+
+Introduction
+This section presents the results obtained from the implementation of the Human Activity Recognition model using the Long Short-Term Memory (LSTM) algorithm. The primary objective of this section is to analyze the performance of the proposed model in classifying different human activities based on time-series sensor data.
+The evaluation is carried out using the UCI Human Activity Recognition Dataset, which contains labeled activity data collected from smartphone sensors. The results are assessed using various performance metrics such as accuracy, confusion matrix, precision, recall, and F1-score.
+The discussion focuses on understanding how well the model learns temporal patterns in sensor signals and how effectively it distinguishes between different activities.
+
+Experimental Setup
+The experimental setup describes the environment, tools, and parameters used to train and evaluate the LSTM-based model.
+Hardware and Software
+Programming Language: Python
+Development Environment: Jupyter Notebook
+Libraries Used: NumPy, Pandas, Matplotlib, Scikit-learn, TensorFlow/Keras
+Dataset Details
+Dataset: UCI Human Activity Recognition Dataset
+Total Samples: 10,299
+Training Samples: 7,352
+Testing Samples: 2,947
+Number of Activities: 6
+Model Configuration
+Model Type: Long Short-Term Memory (LSTM)
+Input Shape: (128 time steps, 9 features)
+LSTM Units: 100
+Dropout Rate: 0.5
+Dense Layer Units: 50
+Output Layer: Softmax (6 classes)
+Training Parameters
+Epochs: 20
+Batch Size: 64
+Optimizer: Adam
+Loss Function: Categorical Crossentropy
+Results Obtained
+After training the model, the following results were observed:
+Training Accuracy: ~92%
+Testing Accuracy: ~90–94%
+The model demonstrates strong performance in classifying activities, indicating that LSTM effectively captures temporal dependencies in sensor data.
+
+Confusion Matrix Analysis
+The confusion matrix shows that:
+Activities like Walking and Laying are classified with high accuracy
+Some confusion is observed between Sitting and Standing, due to similar motion patterns
+Dynamic activities (walking-related) are easier to distinguish than static activities
+Discussion
+The results indicate that the LSTM-based model performs well in recognizing human activities from time-series data. The high accuracy demonstrates the model’s ability to learn sequential patterns effectively.
+The slight misclassification between similar activities highlights a common challenge in HAR systems, where subtle differences in motion patterns are difficult to distinguish. This can be improved by increasing model complexity or incorporating additional sensor data.
+Overall, the experimental results validate the effectiveness of LSTM for Human Activity Recognition tasks and demonstrate its superiority over traditional machine learning methods.
+Summary
+This section presented the results and analysis of the LSTM-based Human Activity Recognition model. The experimental setup included data preprocessing, model training, and evaluation using multiple performance metrics. The model achieved high accuracy and demonstrated strong capability in classifying human activities based on sensor data. The findings confirm that deep learning techniques, particularly LSTM, are highly effective for time-series classification problems in real-world applications.
+Chapter 5 
+Conclusion and Future Work
+
+Introduction
+This section presents the overall conclusion of the project on Human Activity Recognition using the Long Short-Term Memory (LSTM) algorithm and highlights potential directions for future improvements. The study focused on developing an efficient deep learning model capable of classifying human activities based on time-series sensor data obtained from the UCI Human Activity Recognition Dataset.
+The project demonstrated how sequential data from smartphone sensors can be effectively utilized to identify different human activities. By leveraging the capabilities of LSTM networks, the model was able to learn temporal patterns and dependencies present in motion signals.
+5.2 Summary
+The project successfully demonstrated the application of Long Short-Term Memory (LSTM) networks for Human Activity Recognition using time-series sensor data. The methodology, implementation, and evaluation confirmed that deep learning techniques are highly effective in capturing motion patterns and classifying activities accurately.
+The findings of this study contribute to the growing field of intelligent systems and highlight the potential of HAR applications in real-world scenarios. With further enhancements and optimizations, the system can be extended to more advanced and practical applications in the future.
+
+
+
+References
+
+Davide Anguita, Alessandro Ghio, Luca Oneto, Xavier Parra, and Jorge L. Reyes-Ortiz,
+“A Public Domain Dataset for Human Activity Recognition Using Smartphones,” 21th European Symposium on Artificial Neural Networks (ESANN), 2013.
+Sepp Hochreiter and Jürgen Schmidhuber,
+“Long Short-Term Memory,” Neural Computation, vol. 9, no. 8, pp. 1735–1780, 1997.
+Alex Graves,
+Supervised Sequence Labelling with Recurrent Neural Networks, Springer, 2012.
+UCI Machine Learning Repository,
+“Human Activity Recognition Using Smartphones Dataset,” [Online]. Available: https://archive.ics.uci.edu
+François Chollet,
+Deep Learning with Python, Manning Publications, 2017.
+TensorFlow,
+“TensorFlow: Large-Scale Machine Learning on Heterogeneous Systems,” 2015. [Online]. Available: https://www.tensorflow.org
+Scikit-learn,
+“Machine Learning in Python,” Journal of Machine Learning Research, 2011.
+Ian Goodfellow, Yoshua Bengio, and Aaron Courville,
+Deep Learning, MIT Press, 2016.
+Sebastian Ruder,
+“An Overview of Gradient Descent Optimization Algorithms,” arXiv preprint arXiv:1609.04747, 2016.
+Abdelghani Benharref and Mohamed Serhani,
+“Novel Cloud and SOA-Based Framework for E-Health Monitoring Using Wireless Biosensors,” IEEE Journal of Biomedical and Health Informatics, 2014.
